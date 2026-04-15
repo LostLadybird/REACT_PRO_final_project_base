@@ -16,7 +16,6 @@ module.exports = {
 			: 'static/scripts/[name].js', // имя нашего бандла
 		publicPath: '/',
 	},
-	//Нужно помочь вебпаку научится работать с jsx и tsx файлами для этого используют ts loader
 	module: {
 		rules: [
 			{
@@ -49,19 +48,30 @@ module.exports = {
 				issuer: /\.[jt]sx?$/,
 				use: ['@svgr/webpack', 'url-loader'],
 			},
+			// Обычные CSS файлы (без .module)
 			{
 				test: /\.css$/,
+				exclude: /\.module\.css$/,
+				use: [
+					production ? MiniCssExtractPlugin.loader : 'style-loader',
+					'css-loader',
+					'postcss-loader',
+				],
+			},
+			// CSS Modules
+			{
+				test: /\.module\.css$/,
 				use: [
 					production ? MiniCssExtractPlugin.loader : 'style-loader',
 					{
 						loader: 'css-loader',
 						options: {
 							modules: {
-								mode: 'local',
+								namedExport: false,
 								localIdentName: '[name]__[local]__[hash:base64:5]',
-								auto: /\.module\.\w+$/i,
 							},
-							importLoaders: 1, //Значение 1 говорит о том, что некоторые трансформации PostCSS нужно применить до css-loader.
+							esModule: true,
+							importLoaders: 1,
 						},
 					},
 					'postcss-loader',

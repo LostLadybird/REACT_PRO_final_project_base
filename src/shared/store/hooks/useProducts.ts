@@ -11,6 +11,7 @@ export const useProducts = () => {
 	const { searchText, page, perPage, sort } = useAppSelector(
 		productsSelectors.getProductsState
 	);
+	const user = useAppSelector(userSelectors.getUser);
 
 	const isFavoritesPage = pathname === '/favorites';
 	const { isLoading, isError, error, data, isFetching } = useGetProductsQuery({
@@ -18,11 +19,12 @@ export const useProducts = () => {
 		sort,
 		page,
 		perPage: isFavoritesPage ? undefined : perPage,
-	});
+	},
+{
+    skip: isFavoritesPage && !user?.id,
+  });
 
 	let products = data?.products || [];
-
-	const user = useAppSelector(userSelectors.getUser);
 
 	if (isFavoritesPage) {
 		products = products.filter((product) => isLiked(product.likes, user?.id));

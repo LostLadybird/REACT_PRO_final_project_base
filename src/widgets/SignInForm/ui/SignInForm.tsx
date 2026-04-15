@@ -147,10 +147,10 @@ export const SignInForm: FC = () => {
 						sx={{ mt: 3, mb: 2 }}>
 						Sign IN
 					</LoadingButton>
-					<Box display='flex' justifyContent='center' flexGrow={1}>
-						<Link component={RouterLink} to='/signup'>
-							SIGN UP
-						</Link>
+					<Box sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}>
+  					<Link component={RouterLink} to='/signup'>
+    					SIGN UP
+  					</Link>
 					</Box>
 				</Box>
 			</Box>
