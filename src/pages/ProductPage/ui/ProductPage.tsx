@@ -1,8 +1,8 @@
 import s from './ProductPage.module.css';
 import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
-import truckSVG from '../../../shared/assets/icons/truck.svg';
-import qualitySVG from '../../../shared/assets/icons/quality.svg';
+import truckSVG from '../../../shared/assets/icons/truck.svg?url';
+import qualitySVG from '../../../shared/assets/icons/quality.svg?url';
 import { Rating } from '../../../shared/ui/Rating';
 import { ButtonBack } from '../../../shared/ui/ButtonBack';
 import { LikeButton } from '../../../shared/ui/LikeButton';

@@ -6,6 +6,7 @@ import { combineReducers } from 'redux';
 import { cartSlice } from './slices/cart';
 import { productsSlice } from './slices/products';
 import { userSlice } from './slices/user';
+import { env } from '../config/env';
 
 export const rootReducer = combineReducers({
 	[userSlice.name]: userSlice.reducer,
@@ -17,7 +18,7 @@ export const rootReducer = combineReducers({
 
 export const store = configureStore({
 	reducer: rootReducer,
-	devTools: process.env.NODE_ENV !== 'production',
+	devTools: env.NODE_ENV !== 'production',
 	middleware: (getDefaultMiddleware) =>
 		getDefaultMiddleware({
 			thunk: {

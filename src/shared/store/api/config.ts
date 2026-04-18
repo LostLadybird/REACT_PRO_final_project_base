@@ -1,8 +1,9 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query';
 import { RootState } from '../types';
+import { env } from '../../config/env';
 
 export const customBaseQuery = fetchBaseQuery({
-	baseUrl: process.env.API_URL,
+	baseUrl: env.API_URL,
 	prepareHeaders: (headers, { getState }) => {
 		const accessToken = (getState() as RootState).user.accessToken;
 

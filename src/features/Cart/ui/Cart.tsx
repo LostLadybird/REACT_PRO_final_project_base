@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
-import { ReactComponent as TrashIcon } from '../../../shared/assets/icons/trash.svg';
+import TrashIcon from '../../../shared/assets/icons/trash.svg?url';
 import { useAppDispatch } from '../../../shared/store/utils';
 import { cartActions } from '../../../shared/store/slices/cart';
 import { CartCounter } from '../../../shared/ui/CartCounter';

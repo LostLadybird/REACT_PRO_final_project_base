@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import styles from './ProductCard.module.css';
-import emptyProduct from '../../../shared/assets/images/emptyProduct.svg';
+import emptyProduct from '../../../shared/assets/images/emptyProduct.svg?url';
 import { useProductLike } from '../../../entities/product';
 import { useAddToCart } from '../../../shared/hooks/useAddToCart';
 import { Price } from '../../../shared/ui/Price';
