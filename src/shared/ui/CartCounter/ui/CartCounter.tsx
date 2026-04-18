@@ -1,6 +1,5 @@
 import { useCount } from '../hooks/useCount';
-import s from './CartCounter.module.css';
-import classNames from 'classnames';
+import styles from './CartCounter.module.css';
 
 type TCartCounter = {
 	productId: string;
@@ -10,26 +9,22 @@ export const CartCounter = ({ productId }: TCartCounter) => {
 		useCount(productId);
 
 	return (
-		<>
-			<div className={classNames(s['button-count'])}>
-				<button
-					onClick={handleDecrement}
-					className={classNames(s['button-count__minus'])}>
-					-
-				</button>
-				<input
-					onChange={handleSetCount}
-					type='number'
-					className={classNames(s['button-count__num'])}
-					value={count}
-				/>
-				<button
-					onClick={handleIncrement}
-					className={classNames(s['button-count__plus'])}
-					disabled={count >= stock}>
-					+
-				</button>
-			</div>
-		</>
+		<div className={styles.buttonCount}>
+			<button onClick={handleDecrement} className={styles.minus}>
+				-
+			</button>
+			<input
+				onChange={handleSetCount}
+				type='number'
+				className={styles.countNum}
+				value={count}
+			/>
+			<button
+				onClick={handleIncrement}
+				className={styles.plus}
+				disabled={count >= stock}>
+				+
+			</button>
+		</div>
 	);
 };

@@ -5,7 +5,8 @@ import { IconButton, Input, InputAdornment } from '@mui/material';
 export const Search = () => {
 	const { searchValue, setSearchValue } = useProductsSearchForm();
 
-	const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => setSearchValue(e.target.value);
+	const handleChangeValue = (e: React.ChangeEvent<HTMLInputElement>) =>
+		setSearchValue(e.target.value);
 
 	const handleClearSearchText = () => setSearchValue('');
 
@@ -25,11 +26,12 @@ export const Search = () => {
 								aria-label='очистить поиск'
 								onClick={handleClearSearchText}
 								edge='end'
-								size='small'
-							>x</IconButton>
+								size='small'>
+								x
+							</IconButton>
 						</InputAdornment>
 					)
-  			}		
+				}
 			/>
 		</form>
 	);

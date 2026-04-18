@@ -9,11 +9,11 @@ export const WithProtection = <P extends object>(
 	const ReturnedComponent: FC<P> = (props) => {
 		// Достаем accessToken из redux'a
 		const accessToken = useAppSelector(userSelectors.getAccessToken);
-		// Объект location на понадобиться для задания состояния при redirect'e
+		// Объект location нам понадобится для задания состояния при redirect'e
 		const location = useLocation();
 
 		const authPaths = ['/signin', '/signup'];
-		// Если токен пустой, то нужно отправить пользователя на странице входа в систему
+		// Если токен пустой, то нужно отправить пользователя на страницу входа в систему
 		if (!accessToken && !authPaths.includes(location.pathname)) {
 			return (
 				<Navigate

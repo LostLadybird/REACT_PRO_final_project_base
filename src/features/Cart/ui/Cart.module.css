@@ -1,0 +1,141 @@
+.cartItem {
+	align-items: center;
+	gap: 32px;
+	padding-top: 24px;
+	padding-bottom: 24px;
+	border-bottom: 1px solid #eceff1;
+}
+
+.cartItem:last-of-type {
+	border-bottom: none;
+}
+
+.cartItemDesc {
+	display: flex;
+	flex-grow: 1;
+	align-items: center;
+	column-gap: 16px;
+}
+
+.cartItemImage {
+	flex-shrink: 0;
+	width: 64px;
+	height: 64px;
+	background-color: #f5f5f5;
+	border-radius: 8px;
+	object-fit: contain;
+}
+
+.cartItemContent {
+	display: flex;
+	flex-grow: 1;
+	flex-direction: column;
+}
+
+.cartItemRow {
+	display: flex;
+	flex-grow: 1;
+	gap: 20px;
+}
+
+.cartItemTitle {
+	width: 100%;
+	margin: 0;
+	color: currentcolor;
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 20px;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.cartItemTitle:hover {
+	color: #f44336;
+}
+
+.cartItemTitle h2 {
+	margin: 0;
+	font-weight: inherit;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.cartItemControls {
+	display: flex;
+	flex-direction: column;
+}
+
+.cartItemPrice {
+	text-align: right;
+}
+
+.priceWrap {
+	position: relative;
+	max-width: 200px;
+	padding-top: 1.2em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.priceBig {
+	font-size: 16px;
+}
+
+.priceOld {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: block;
+	color: #7b8e98;
+	font-weight: 600;
+	font-size: 0.875em;
+	line-height: 1.42;
+	text-decoration: line-through;
+}
+
+.price {
+	display: block;
+	font-weight: 800;
+	font-size: 1.75em;
+	line-height: 1.14;
+}
+
+.priceDiscount {
+	color: #f44336;
+}
+
+.cartItemBtnTrash {
+	display: flex;
+	align-items: flex-start;
+	padding: 0;
+	background-color: transparent;
+	border: none;
+	cursor: pointer;
+	transition: opacity 0.2s;
+}
+
+.cartItemBtnTrash:hover {
+	opacity: 0.7;
+}
+
+.cartItemBtnTrash svg {
+	width: 20px;
+	height: 20px;
+}
+
+.cartItemBtnTrash:hover path {
+	fill: #f44336;
+}
+
+/* Адаптив */
+
+@media (width <= 600px) {
+	.cartItemRow {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.cartItemTitle {
+		width: 100%;
+	}
+}

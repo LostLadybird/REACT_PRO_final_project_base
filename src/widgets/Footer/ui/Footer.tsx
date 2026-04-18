@@ -12,9 +12,7 @@ export const Footer = () => {
 				<div className={styles.wrapper}>
 					<div className={styles.column}>
 						<Logo />
-						<p className={styles.copyright}>
-							© «Интернет-магазин DogFood.ru»
-						</p>
+						<p className={styles.copyright}>© «Интернет-магазин DogFood.ru»</p>
 					</div>
 					<div className={styles.column}>
 						<FooterNavigation links={CATALOG_LINKS} />
@@ -26,12 +24,18 @@ export const Footer = () => {
 						<div className={styles.contacts}>
 							<p className={styles.title}>Мы на связи</p>
 							<a
-								className={classNames(styles['contacts__tel'], styles['contacts__link'])}
+								className={classNames(
+									styles['contacts__tel'],
+									styles['contacts__link']
+								)}
 								href='tel:89177172179'>
 								8 (999) 00-00-00
 							</a>
 							<a
-								className={classNames(styles['contacts__mail'], styles['contacts__link'])}
+								className={classNames(
+									styles['contacts__mail'],
+									styles['contacts__link']
+								)}
 								href='mailto:hordog.ru@gmail.com'>
 								dogfood.ru@gmail.com
 							</a>

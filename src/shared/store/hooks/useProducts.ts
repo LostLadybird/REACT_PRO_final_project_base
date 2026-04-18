@@ -14,15 +14,17 @@ export const useProducts = () => {
 	const user = useAppSelector(userSelectors.getUser);
 
 	const isFavoritesPage = pathname === '/favorites';
-	const { isLoading, isError, error, data, isFetching } = useGetProductsQuery({
-		searchText,
-		sort,
-		page,
-		perPage: isFavoritesPage ? undefined : perPage,
-	},
-{
-    skip: isFavoritesPage && !user?.id,
-  });
+	const { isLoading, isError, error, data, isFetching } = useGetProductsQuery(
+		{
+			searchText,
+			sort,
+			page,
+			perPage: isFavoritesPage ? undefined : perPage,
+		},
+		{
+			skip: isFavoritesPage && !user?.id,
+		}
+	);
 
 	let products = data?.products || [];
 

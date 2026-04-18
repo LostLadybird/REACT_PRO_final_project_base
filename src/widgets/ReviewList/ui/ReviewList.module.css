@@ -78,7 +78,7 @@ input[type='number']:focus {
 	border-bottom: none;
 }
 
-.review__name {
+.name {
 	color: #1a1a1a;
 	font-weight: 800;
 	font-size: 20px;
@@ -86,7 +86,7 @@ input[type='number']:focus {
 	line-height: 24px;
 }
 
-.review__date {
+.date {
 	color: #7b8e98;
 	font-weight: 400;
 	font-size: 14px;
@@ -101,7 +101,7 @@ input[type='number']:focus {
 	line-height: 14px;
 }
 
-.review__text {
+.text {
 	margin-top: 8px;
 	margin-bottom: 0;
 	color: #1a1a1a;
@@ -111,13 +111,13 @@ input[type='number']:focus {
 	line-height: 20px;
 }
 
-.review__header {
+.header {
 	display: flex;
 	align-items: flex-end;
 	gap: 8px;
 }
 
-.product__reviews {
+.reviews {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;

@@ -34,7 +34,7 @@ export const WithQuery = <T extends object>(
 						<AlertTitle>
 							{getMessageFromError(
 								error,
-								'Неизвестная ошибка при получение данных'
+								'Неизвестная ошибка при получении данных'
 							)}
 						</AlertTitle>
 					</Alert>

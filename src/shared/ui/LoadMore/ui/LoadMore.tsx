@@ -7,19 +7,18 @@ export const LoadMore = () => {
 	const { isEndOfList, isFetching } = useLoadMore({ ref });
 
 	return (
-    <Stack
-      ref={ref}
-      direction="row"
-      spacing={2}
-      useFlexGap
-      sx={{
-        my: 5,
-        justifyContent: 'center',
-        alignItems: 'center'
-      }}
-    >
-      {isFetching && <CircularProgress />}
-      {isEndOfList && <Alert severity="success">End of list!</Alert>}
-    </Stack>
+		<Stack
+			ref={ref}
+			direction='row'
+			spacing={2}
+			useFlexGap
+			sx={{
+				my: 5,
+				justifyContent: 'center',
+				alignItems: 'center',
+			}}>
+			{isFetching && <CircularProgress />}
+			{isEndOfList && <Alert severity='success'>End of list!</Alert>}
+		</Stack>
 	);
 };

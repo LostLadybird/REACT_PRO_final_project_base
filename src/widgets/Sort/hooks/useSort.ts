@@ -1,5 +1,8 @@
-import { productsSelectors, productsActions } from "../../../shared/store/slices/products";
-import { useAppDispatch, useAppSelector } from "../../../shared/store/utils";
+import {
+	productsSelectors,
+	productsActions,
+} from '../../../shared/store/slices/products';
+import { useAppDispatch, useAppSelector } from '../../../shared/store/utils';
 
 export const useSort = () => {
 	const dispatch = useAppDispatch();

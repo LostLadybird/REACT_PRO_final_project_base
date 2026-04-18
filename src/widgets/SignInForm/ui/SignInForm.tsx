@@ -24,33 +24,24 @@ import { getMessageFromError } from '../../../shared/utils';
 export const SignInForm: FC = () => {
 	const dispatch = useDispatch();
 	const location = useLocation();
-	// navigate поможет сделать редирект в нужный момент
 	const navigate = useNavigate();
-	// Из хука useSignUpMutation (был получен путем автогенерации)
-	// достаем функцию, которая будет (регистрировать пользователя) делать POST-запрос к нашем серверу)
+
 	const [signInRequestFn] = useSignInMutation();
-	// инициализируем react-hook-form
+
 	const {
-		// control понадобиться, чтобы подружить react-hook-form и компоненты из MUI
 		control,
 		handleSubmit,
 		formState: { errors, isValid, isSubmitting, isSubmitted },
-		// с помощью generic подсказываем react-hook-form, какие поля содержит наша форма
 	} = useForm<SignInFormValues>({
 		defaultValues: {
 			email: '',
 			password: '',
 		},
-		// react-hook-form умеет работать со многими библиотеками
-		// валидации, мы используем yup
 		resolver: yupResolver(signInFormSchema),
 	});
 
 	const submitHandler: SubmitHandler<SignInFormValues> = async (values) => {
 		try {
-			// метод "unwrap" помогает убрать вспомогательные обертки
-			// RTK, которые обрабатывают ошибки. Теперь ошибки обрабатываем мы
-			// с помощью конструкции try...catch. В этом случае нам так удобней
 			const response = await signInRequestFn(values).unwrap();
 
 			dispatch(userActions.setUser(response.user));
@@ -58,9 +49,6 @@ export const SignInForm: FC = () => {
 				userActions.setAccessToken({ accessToken: response.accessToken })
 			);
 
-			// Выводим уведомление, что пользователь успешно зарегался
-			// Есть куча библиотек для отображения "Тостеров". Мы используем
-			// react-toastify — https://github.com/fkhadra/react-toastify#readme
 			toast.success('Вы успешно авторизованы!');
 
 			if (location.state?.from) {
@@ -69,7 +57,6 @@ export const SignInForm: FC = () => {
 
 			navigate('/');
 		} catch (error) {
-			// Если произошла ошибка, то выводим уведомление
 			toast.error(
 				getMessageFromError(
 					error,
@@ -99,9 +86,6 @@ export const SignInForm: FC = () => {
 					onSubmit={handleSubmit(submitHandler)}
 					noValidate
 					sx={{ my: 1 }}>
-					{/* Чтобы подружить react-hook-form с MUI используем компонент Controller
-              смотри доку https://react-hook-form.com/get-started#IntegratingwithUIlibraries
-           */}
 					<Controller
 						name='email'
 						control={control}
@@ -138,8 +122,6 @@ export const SignInForm: FC = () => {
 
 					<LoadingButton
 						type='submit'
-						// кнопка становится недоступной после первой валидации (если есть ошибки)
-						// или когда выполняется отправка (чтобы не дать пользователю отправить форму несколько раз)
 						disabled={isSubmitted && (!isValid || isSubmitting)}
 						loading={isSubmitting}
 						fullWidth
@@ -148,9 +130,9 @@ export const SignInForm: FC = () => {
 						Sign IN
 					</LoadingButton>
 					<Box sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}>
-  					<Link component={RouterLink} to='/signup'>
-    					SIGN UP
-  					</Link>
+						<Link component={RouterLink} to='/signup'>
+							SIGN UP
+						</Link>
 					</Box>
 				</Box>
 			</Box>

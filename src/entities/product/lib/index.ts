@@ -1,0 +1,1 @@
+export { useProductLike } from './useProductLike';

@@ -22,16 +22,16 @@
 
 .headerRight {
 	display: flex;
+	flex-shrink: 0;
 	align-items: center;
 	gap: 20px;
-	flex-shrink: 0;
 }
 
 .iconLink {
 	position: relative;
 	display: inline-flex;
-	align-items: center;
 	justify-content: center;
+	align-items: center;
 	width: 34px;
 	height: 34px;
 	color: #1a1a1a;
@@ -47,14 +47,14 @@
 	top: -4px;
 	right: -4px;
 	display: flex;
-	align-items: center;
 	justify-content: center;
+	align-items: center;
 	min-width: 20px;
 	height: 20px;
 	padding: 0 5px;
 	color: #ffffff;
-	font-size: 12px;
 	font-weight: 600;
+	font-size: 12px;
 	line-height: 1;
 	background-color: #01a54e;
 	border: 2px solid #ffe44d;
@@ -68,8 +68,8 @@
 	color: #1a1a1a;
 	font-weight: 600;
 	font-size: 16px;
-	text-decoration: none;
 	white-space: nowrap;
+	text-decoration: none;
 }
 
 .profileLink svg {
@@ -81,11 +81,11 @@
 	color: #1a1a1a;
 	font-weight: 600;
 	font-size: 16px;
+	white-space: nowrap;
 	text-decoration: none;
 	background-color: #ffffff;
 	border-radius: 20px;
 	transition: background-color 0.2s;
-	white-space: nowrap;
 }
 
 .logoutLink:hover {

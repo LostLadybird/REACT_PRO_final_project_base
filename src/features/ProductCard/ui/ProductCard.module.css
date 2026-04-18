@@ -1,0 +1,143 @@
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 236px;
+	padding: 12px;
+	background-color: #ffffff;
+	border: 1px solid #f0f0f0;
+	border-radius: 16px;
+	transition: all 0.2s;
+}
+
+.card:hover {
+	border-color: transparent;
+	box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+	transform: translateY(-2px);
+}
+
+.link {
+	color: currentcolor;
+	text-decoration: none;
+}
+
+.imageWrapper {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	margin-bottom: 12px;
+}
+
+.image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+	border-radius: 12px;
+	transition: opacity 0.3s;
+}
+
+.hidden {
+	opacity: 0;
+}
+
+.skeleton {
+	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+	background-size: 200% 100%;
+	opacity: 1;
+	animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+.cardBottom {
+	padding-top: 8px;
+}
+
+.cardName {
+	display: -webkit-box;
+	margin: 8px 0 4px;
+	overflow: hidden;
+	color: #1a1a1a;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 1.4;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.stickyCardTopLeft {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.stickyCardTopRight {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	z-index: 2;
+}
+
+.discount {
+	padding: 4px 8px;
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 14px;
+	background-color: #f44336;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgb(244 67 54 / 30%);
+}
+
+.tag {
+	padding: 4px 8px;
+	font-weight: 600;
+	font-size: 12px;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	border-radius: 6px;
+}
+
+.tagNew {
+	color: #ffffff;
+	background-color: #03a9f4;
+	box-shadow: 0 2px 4px rgb(3 169 244 / 30%);
+}
+
+.cartButton {
+	width: 100%;
+	margin-top: 12px;
+	padding: 10px 16px;
+	color: #1a1a1a;
+	font-weight: 600;
+	font-size: 14px;
+	background-color: #ffe44d;
+	border: none;
+	border-radius: 12px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.cartButton:hover {
+	background-color: #ffd600;
+	transform: scale(1.02);
+}
+
+.cartButton:active {
+	transform: scale(0.98);
+}
