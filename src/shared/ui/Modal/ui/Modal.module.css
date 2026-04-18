@@ -1,0 +1,115 @@
+.overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(0, 0, 0, 0.5);
+	z-index: 1000;
+}
+
+.wrapper {
+	position: relative;
+	width: 100%;
+	max-width: 500px;
+	max-height: 90vh;
+	padding: 24px;
+	background-color: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	overflow: auto;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.title {
+	margin: 0;
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 24px;
+	color: #1a1a1a;
+}
+
+.closeButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background-color: transparent;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	color: #7b8e98;
+	transition: all 0.2s;
+}
+
+.closeButton:hover {
+	background-color: #f5f5f5;
+	color: #1a1a1a;
+}
+
+.content {
+	margin-bottom: 24px;
+	color: #1a1a1a;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.buttonWrapper {
+	display: flex;
+	gap: 12px;
+	justify-content: flex-end;
+}
+
+.cancelButton,
+.applyButton {
+	padding: 10px 20px;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 20px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.cancelButton {
+	color: #1a1a1a;
+	background-color: transparent;
+	border: 1px solid #cfd8dc;
+}
+
+.cancelButton:hover {
+	background-color: #f5f5f5;
+	border-color: #7b8e98;
+}
+
+.applyButton {
+	color: #1a1a1a;
+	background-color: #ffe44d;
+	border: none;
+}
+
+.applyButton:hover {
+	background-color: #ffaa0d;
+	color: #f44336;
+}
+
+.closeButton:focus {
+	outline: 2px solid #ffe44d;
+	outline-offset: 2px;
+}
+
+.closeButton:focus-visible {
+	outline: 3px solid #ffaa0d;
+	outline-offset: 3px;
+}

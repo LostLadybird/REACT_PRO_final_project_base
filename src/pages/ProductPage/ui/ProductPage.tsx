@@ -35,7 +35,7 @@ export const ProductPage = WithProtection(() => {
 	const finalPrice = price - discount;
 
 	return (
-		<>
+		<div className={styles.wrapper}>
 			<ButtonBack />
 			<h1 className={styles.title}>{name}</h1>
 			<p className='articul'>
@@ -141,6 +141,6 @@ export const ProductPage = WithProtection(() => {
 			</div>
 
 			<ReviewList product={product} />
-		</>
+		</div>
 	);
 });

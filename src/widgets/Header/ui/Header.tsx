@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Header.module.css';
 import { Logo } from '../../../shared/ui';
@@ -9,7 +9,7 @@ import { cartSelectors } from '../../../entities/cart';
 import { userSelectors } from '../../../entities/user';
 import { useAppSelector } from '../../../shared/store';
 
-export const Header = () => {
+export const Header = memo(() => {
 	const { products } = useProducts();
 	const user = useAppSelector(userSelectors.getUser);
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
@@ -94,4 +94,6 @@ export const Header = () => {
 			</div>
 		</header>
 	);
-};
+});
+
+Header.displayName = 'Header';

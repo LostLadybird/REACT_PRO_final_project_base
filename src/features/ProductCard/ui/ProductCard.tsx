@@ -1,24 +1,28 @@
-import { useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import styles from './ProductCard.module.css';
 import { emptyProduct } from '../../../shared/assets';
 import { useProductLike } from '../../../entities/product';
-import { LikeButton, Price } from '../../../shared/ui';
+import { LikeButton, ModalPortal, Price } from '../../../shared/ui';
 import {
 	CartCounter,
 	cartSelectors,
 	useAddToCart,
 } from '../../../entities/cart';
 import { useAppSelector } from '../../../shared/store';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 type ProductCardProps = {
 	product: Product;
 };
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = memo(({ product }: ProductCardProps) => {
 	const [imageLoaded, setImageLoaded] = useState(false);
 	const [imageError, setImageError] = useState(false);
+	const [quickViewOpen, setQuickViewOpen] = useState(false);
+
+	const quickViewButtonRef = useRef<HTMLButtonElement>(null);
 
 	const { discount, price, name, tags, id, images } = product;
 
@@ -38,13 +42,24 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 		setImageLoaded(true);
 	}, []);
 
-	const handleAddToCart = useCallback(
-		() => addProductToCart({ ...product, count: 1 }),
-		[addProductToCart, product]
-	);
+	const handleAddToCart = () => addProductToCart({ ...product, count: 1 });
+
+	const handleQuickViewOpen = () => setQuickViewOpen(true);
+	const handleQuickViewClose = () => setQuickViewOpen(false);
 
 	return (
 		<article className={styles.card}>
+			<ModalPortal
+				isOpen={quickViewOpen}
+				title={product.name}
+				triggerRef={quickViewButtonRef}
+				onClose={handleQuickViewClose}>
+				<div className={styles.quickViewContent}>
+					<img src={product.images} alt={product.name} />
+					<Price price={product.price} discountPrice={product.discount} />
+					<Link to={`/products/${product.id}`}>Подробнее →</Link>
+				</div>
+			</ModalPortal>
 			<div className={styles.stickyCardTopLeft}>
 				{discount > 0 && <span className={styles.discount}>-{discount}%</span>}
 				{tags.length > 0 && (
@@ -60,6 +75,12 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 					isLoading={isLoading}
 					onClick={toggleLike}
 				/>
+				<button
+					ref={quickViewButtonRef}
+					onClick={handleQuickViewOpen}
+					className={styles.quickView}>
+					<VisibilityIcon />
+				</button>
 			</div>
 
 			<Link className={styles.link} to={`/products/${id}`}>
@@ -95,4 +116,6 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 			)}
 		</article>
 	);
-};
+});
+
+ProductCard.displayName = 'ProductCard';

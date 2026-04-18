@@ -1,3 +1,7 @@
+.wrapper {
+	padding: 8px;
+}
+
 .title {
 	margin-top: 0;
 	margin-bottom: 20px;
@@ -33,7 +37,7 @@
 
 .desc {
 	flex-shrink: 0;
-	max-width: 400px;
+	max-width: 500px;
 }
 
 .priceWrap {

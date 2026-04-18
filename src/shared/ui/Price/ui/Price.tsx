@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import styles from './Price.module.css';
 
 type TPriceProps = {
@@ -5,7 +6,7 @@ type TPriceProps = {
 	discountPrice: number;
 };
 
-export const Price = ({ price, discountPrice }: TPriceProps) => {
+export const Price = memo(({ price, discountPrice }: TPriceProps) => {
 	const finalPrice = price - discountPrice;
 	const hasDiscount = discountPrice > 0;
 
@@ -18,4 +19,6 @@ export const Price = ({ price, discountPrice }: TPriceProps) => {
 			</span>
 		</div>
 	);
-};
+});
+
+Price.displayName = 'Price';

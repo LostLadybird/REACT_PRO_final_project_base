@@ -4,7 +4,7 @@ import styles from './NotFoudPage.module.css';
 export const NotFoundPage = () => {
 	return (
 		<div className={styles.NotFoundPage}>
-			<h1>Страница на найдена</h1>
+			<h1>Страница не найдена</h1>
 			<Link to='/'>
 				<button>Перейти на главную</button>
 			</Link>

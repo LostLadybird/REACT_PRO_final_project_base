@@ -6,3 +6,4 @@ export { Price } from './Price';
 export { Rating } from './Rating';
 export { Spinner } from './Spinner';
 export { SubmitButton } from './SubmitButton';
+export { ModalPortal } from './Modal';
