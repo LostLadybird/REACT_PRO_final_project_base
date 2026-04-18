@@ -1,20 +1,17 @@
-import s from './ProductPage.module.css';
+import { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
-import truckSVG from '../../../shared/assets/icons/truck.svg?url';
-import qualitySVG from '../../../shared/assets/icons/quality.svg?url';
-import { Rating } from '../../../shared/ui/Rating';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
-import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useAppSelector } from '../../../shared/store/utils';
-import { cartSelectors } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
-import { useMemo } from 'react';
+import styles from './ProductPage.module.css';
+import LocalShippingIcon from '@mui/icons-material/LocalShipping';
+import VerifiedIcon from '@mui/icons-material/Verified';
+import { ButtonBack, LikeButton, Rating } from '../../../shared/ui';
+import { ReviewList } from '../../../widgets/ReviewList';
 import { useProductLike } from '../../../entities/product';
+import { CartCounter, cartSelectors } from '../../../entities/cart';
+import { ProductCartCounter } from '../../../features/ProductCartCounter';
+import { useGetProductQuery } from '../../../entities/products';
+import { WithProtection } from '../../../features/WithProtection';
+import { useAppSelector } from '../../../shared/store';
 
 export const ProductPage = WithProtection(() => {
 	const location = useLocation();
@@ -22,9 +19,7 @@ export const ProductPage = WithProtection(() => {
 	const productId = useMemo(() => pathname.split('/').at(-1) || '', [pathname]);
 
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-
 	const { data: product } = useGetProductQuery({ id: productId });
-
 	const {
 		isLiked,
 		toggleLike,
@@ -32,32 +27,39 @@ export const ProductPage = WithProtection(() => {
 	} = useProductLike(product!);
 
 	if (!product) {
-		return <></>;
+		return null;
 	}
 
 	const { id, name, images, description, price, discount } = product;
-
 	const isProductInCart = !!cartProducts.find((p) => p.id === id);
+	const finalPrice = price - discount;
 
 	return (
 		<>
 			<ButtonBack />
-			<h1 className={classNames(s['header-title'])}>{name}</h1>
-			<p className='acticul'>
+			<h1 className={styles.title}>{name}</h1>
+			<p className='articul'>
 				Артикул: <b>2388907</b>
 			</p>
 			<Rating rating={3} />
-			<div className={s.product}>
-				<div className={s['product__img-wrapper']}>
+
+			<div className={styles.product}>
+				<div className={styles.imgWrapper}>
 					<img src={images} alt={description} />
 				</div>
-				<div className={s['product__desc']}>
-					<div className={classNames(s['price-big'], s['price-wrap'])}>
-						<span className={classNames(s['price_old'], s['price_left'])}>
-							{`${price} ₽`}
-						</span>
-						<span className={classNames(s['price_discount'], s['price'])}>
-							{`${price - discount} ₽`}
+
+				<div className={styles.desc}>
+					<div className={classNames(styles.priceBig, styles.priceWrap)}>
+						{discount > 0 && (
+							<span className={styles.priceOld}>
+								{price.toLocaleString()} ₽
+							</span>
+						)}
+						<span
+							className={classNames(styles.price, {
+								[styles.priceDiscount]: discount > 0,
+							})}>
+							{finalPrice.toLocaleString()} ₽
 						</span>
 					</div>
 
@@ -67,29 +69,38 @@ export const ProductPage = WithProtection(() => {
 						<ProductCartCounter product={product} />
 					)}
 
-					<LikeButton
-						isLiked={isLiked}
-						isLoading={isLikeLoading}
-						onClick={toggleLike}
-					/>
-					<div className={s['product__delivery']}>
-						<img src={truckSVG} alt='truck' />
-						<div className={s['product__right']}>
-							<h3 className={s['product__name']}>Доставка по всему Миру!</h3>
-							<p className={s['product__text']}>
-								Доставка курьером — <span className='bold'> от 399 ₽</span>
+					<div className={styles.likeButton}>
+						<LikeButton
+							isLiked={isLiked}
+							isLoading={isLikeLoading}
+							onClick={toggleLike}
+						/>
+					</div>
+
+					<div className={styles.delivery}>
+						<LocalShippingIcon
+							sx={{ fontSize: 32, flexShrink: 0, color: '#1a1a1a' }}
+						/>
+						<div className={styles.deliveryRight}>
+							<h3 className={styles.deliveryName}>Доставка по всему Миру!</h3>
+							<p className={styles.deliveryText}>
+								Доставка курьером —{' '}
+								<span className={styles.deliveryBold}>от 399 ₽</span>
 							</p>
-							<p className={s['product__text']}>
-								Доставка в пункт выдачи —
-								<span className={s['product__bold']}> от 199 ₽</span>
+							<p className={styles.deliveryText}>
+								Доставка в пункт выдачи —{' '}
+								<span className={styles.deliveryBold}>от 199 ₽</span>
 							</p>
 						</div>
 					</div>
-					<div className={s['product__delivery']}>
-						<img src={qualitySVG} alt='quality' />
-						<div className={s['product__right']}>
-							<h3 className={s['product__name']}>Гарантия качества</h3>
-							<p className={s['product__text']}>
+
+					<div className={styles.delivery}>
+						<VerifiedIcon
+							sx={{ fontSize: 32, flexShrink: 0, color: '#01a54e' }}
+						/>
+						<div className={styles.deliveryRight}>
+							<h3 className={styles.deliveryName}>Гарантия качества</h3>
+							<p className={styles.deliveryText}>
 								Если Вам не понравилось качество нашей продукции, мы вернем
 								деньги, либо сделаем все возможное, чтобы удовлетворить ваши
 								нужды.
@@ -98,17 +109,19 @@ export const ProductPage = WithProtection(() => {
 					</div>
 				</div>
 			</div>
-			<div className={s['product__box']}>
-				<h2 className={s['product__title']}>Описание</h2>
-				<p className={s['product__subtitle']}>Описание demo</p>
-				<h2 className={s['product__title']}>Характеристики</h2>
-				<div className={s['product__grid']}>
-					<div className={s['product__naming']}>Вес</div>
-					<div className={s['product__description']}>1 шт 120-200 грамм</div>
-					<div className={s['product__naming']}>Цена</div>
-					<div className={s['product__description']}>490 ₽ за 100 грамм</div>
-					<div className={s['product__naming']}>Польза</div>
-					<div className={s['product__description']}>
+
+			<div className={styles.box}>
+				<h2 className={styles.productTitle}>Описание</h2>
+				<p className={styles.subtitle}>{description}</p>
+
+				<h2 className={styles.productTitle}>Характеристики</h2>
+				<div className={styles.grid}>
+					<div className={styles.naming}>Вес</div>
+					<div className={styles.description}>1 шт 120-200 грамм</div>
+					<div className={styles.naming}>Цена</div>
+					<div className={styles.description}>490 ₽ за 100 грамм</div>
+					<div className={styles.naming}>Польза</div>
+					<div className={styles.description}>
 						<p>
 							Большое содержание аминокислот и микроэлементов оказывает
 							положительное воздействие на общий обмен веществ собаки.
@@ -126,6 +139,7 @@ export const ProductPage = WithProtection(() => {
 					</div>
 				</div>
 			</div>
+
 			<ReviewList product={product} />
 		</>
 	);

@@ -91,3 +91,13 @@
 .logoutLink:hover {
 	background-color: #f0f0f0;
 }
+
+.icon {
+	width: 24px;
+	height: 24px;
+}
+
+.iconLarge {
+	width: 28px;
+	height: 28px;
+}

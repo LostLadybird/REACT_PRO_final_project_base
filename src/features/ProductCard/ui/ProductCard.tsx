@@ -2,14 +2,15 @@ import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import styles from './ProductCard.module.css';
-import emptyProduct from '../../../shared/assets/images/emptyProduct.svg?url';
+import { emptyProduct } from '../../../shared/assets';
 import { useProductLike } from '../../../entities/product';
-import { useAddToCart } from '../../../shared/hooks/useAddToCart';
-import { Price } from '../../../shared/ui/Price';
-import { cartSelectors } from '../../../shared/store/slices/cart';
-import { useAppSelector } from '../../../shared/store/utils';
-import { CartCounter } from '../../../shared/ui/CartCounter';
-import { LikeButton } from '../../../shared/ui/LikeButton';
+import { LikeButton, Price } from '../../../shared/ui';
+import {
+	CartCounter,
+	cartSelectors,
+	useAddToCart,
+} from '../../../entities/cart';
+import { useAppSelector } from '../../../shared/store';
 
 type ProductCardProps = {
 	product: Product;

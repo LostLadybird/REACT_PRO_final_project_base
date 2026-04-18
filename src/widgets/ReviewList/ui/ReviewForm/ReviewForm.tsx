@@ -1,8 +1,7 @@
-import { useState, ChangeEvent } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import classNames from 'classnames';
 import styles from './ReviewForm.module.css';
-import { Rating } from '../../../../shared/ui/Rating';
-import { SubmitButton } from '../../../../shared/ui/SubmitButton';
+import { Rating, SubmitButton } from '../../../../shared/ui';
 
 export const ReviewForm = () => {
 	const [reviewText, setReviewText] = useState('');

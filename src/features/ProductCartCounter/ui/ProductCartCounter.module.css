@@ -1,0 +1,80 @@
+.wrapper {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.counter {
+	display: inline-flex;
+	align-items: center;
+	height: 48px;
+	background-color: #ffffff;
+	border: 1px solid #cfd8dc;
+	border-radius: 100px;
+}
+
+.counterBtn {
+	width: 40px;
+	height: 100%;
+	padding: 0;
+	font-size: 24px;
+	background-color: transparent;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.counterBtn:hover {
+	background-color: #f5f5f5;
+}
+
+.counterInput {
+	width: 30px;
+	padding: 0;
+	font-weight: 700;
+	font-size: 21px;
+	line-height: 24px;
+	text-align: center;
+	border: none;
+}
+
+.counterInput::-webkit-outer-spin-button,
+.counterInput::-webkit-inner-spin-button {
+	appearance: none;
+	margin: 0;
+}
+
+.counterInput {
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+
+.counterInput:focus {
+	outline: none;
+}
+
+.addButton {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 24px;
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 20px;
+	color: #1a1a1a;
+	text-decoration: none;
+	background-color: #ffe44d;
+	border: 2px solid transparent;
+	border-radius: 55px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.addButton:hover {
+	color: #f44336;
+	background-color: #ffaa0d;
+}

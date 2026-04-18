@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
-import TrashIcon from '../../../shared/assets/icons/trash.svg?url';
-import { useAppDispatch } from '../../../shared/store/utils';
-import { cartActions } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
+import DeleteIcon from '@mui/icons-material/Delete';
 import styles from './Cart.module.css';
+import { cartActions, CartCounter } from '../../../entities/cart';
+import { useAppDispatch } from '../../../shared/store';
 
 type CartProps = {
 	product: CartProduct;
@@ -53,7 +52,7 @@ export const Cart = ({ product }: CartProps) => {
 							className={styles.cartItemBtnTrash}
 							onClick={handleDelete}
 							aria-label='Удалить товар'>
-							<TrashIcon />
+							<DeleteIcon fontSize='small' />
 						</button>
 					</div>
 				</div>

@@ -1,12 +1,12 @@
 import { useCallback, useMemo } from 'react';
 import { toast } from 'react-toastify';
-import { useAppSelector } from '../../../shared/store/utils';
+import { useAppSelector } from '../../../shared/store';
 import {
 	useSetLikeProductMutation,
 	useDeleteLikeProductMutation,
 	IErrorResponse,
-} from '../../../shared/store/api/productsApi';
-import { userSelectors } from '../../../shared/store/slices/user';
+} from '../../products';
+import { userSelectors } from '../../user';
 
 export const useProductLike = (product: Product | undefined) => {
 	const accessToken = useAppSelector(userSelectors.getAccessToken);

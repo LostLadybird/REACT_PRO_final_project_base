@@ -6,7 +6,7 @@ export const SocialLinks = () => {
 		<ul className={styles.socials}>
 			{SOCIALS.map((social) => (
 				<li key={social.alt}>
-					<a className={styles.socials__link} href={social.href}>
+					<a className={styles.socialsLink} href={social.href}>
 						<img src={social.icon} alt={social.alt} />
 					</a>
 				</li>

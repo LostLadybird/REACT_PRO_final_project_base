@@ -1,13 +1,15 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { WithQuery } from '../../../shared/store/HOCs/WithQuery';
-import { LoadMore } from '../../../shared/ui/LoadMore';
+import { useProducts } from '../../../entities/products';
+import { LoadMore } from '../../../features/LoadMore';
+import { WithProtection } from '../../../features/WithProtection';
+import { WithQuery } from '../../../shared/HOCs/WithQuery';
 import { CardList } from '../../../widgets/CardList';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
 
 const CardListWithQuery = WithQuery(CardList);
 
 export const HomePage = WithProtection(() => {
 	const { products, isLoading, isError, error } = useProducts();
+
+	const showLoadMore = !isLoading && !isError && products.length > 0;
 
 	return (
 		<>
@@ -18,7 +20,7 @@ export const HomePage = WithProtection(() => {
 				products={products}
 				error={error}
 			/>
-			<LoadMore />
+			{showLoadMore && <LoadMore />}
 		</>
 	);
 });

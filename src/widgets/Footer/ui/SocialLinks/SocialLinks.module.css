@@ -8,12 +8,12 @@
 	list-style: none;
 }
 
-.socials__link {
+.socialsLink {
 	display: flex;
 	opacity: 0.4;
 	transition: opacity 0.3s;
 }
 
-.socials__link:hover {
+.socialsLink:hover {
 	opacity: 1;
 }

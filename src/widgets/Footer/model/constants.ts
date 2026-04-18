@@ -1,8 +1,10 @@
-import Instagram from '../../../shared/assets/images/instagram.svg?url';
-import Telegram from '../../../shared/assets/images/telegram.svg?url';
-import Viber from '../../../shared/assets/images/viber.svg?url';
-import Vk from '../../../shared/assets/images/vk.svg?url';
-import Whatsapp from '../../../shared/assets/images/whatsapp.svg?url';
+import {
+	instagramIcon,
+	telegramIcon,
+	viberIcon,
+	vkIcon,
+	whatsappIcon,
+} from '../../../shared/assets';
 
 export const CATALOG_LINKS = [
 	{ href: '/catalogue', label: 'Каталог' },
@@ -19,9 +21,9 @@ export const INFO_LINKS = [
 ];
 
 export const SOCIALS = [
-	{ href: '/#', icon: Telegram, alt: 'telegram' },
-	{ href: '/#', icon: Whatsapp, alt: 'whatsapp' },
-	{ href: '/#', icon: Viber, alt: 'viber' },
-	{ href: '/#', icon: Instagram, alt: 'instagram' },
-	{ href: '/#', icon: Vk, alt: 'vk' },
+	{ href: '/#', icon: telegramIcon, alt: 'telegram' },
+	{ href: '/#', icon: whatsappIcon, alt: 'whatsapp' },
+	{ href: '/#', icon: viberIcon, alt: 'viber' },
+	{ href: '/#', icon: instagramIcon, alt: 'instagram' },
+	{ href: '/#', icon: vkIcon, alt: 'vk' },
 ] as const;

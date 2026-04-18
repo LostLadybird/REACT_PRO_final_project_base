@@ -1,10 +1,8 @@
-import styles from './ProfilePage.module.css';
 import classNames from 'classnames';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { SubmitButton } from '../../../shared/ui/SubmitButton';
 import { Box } from '@mui/material';
-import { FormInput } from '../../../shared/ui/FormInput';
+import styles from './ProfilePage.module.css';
+import { SubmitButton, FormInput, ButtonBack } from '../../../shared/ui';
+import { WithProtection } from '../../../features/WithProtection';
 
 export const ProfilePage = WithProtection(() => {
 	return (
@@ -16,9 +14,10 @@ export const ProfilePage = WithProtection(() => {
 					flexDirection: 'column',
 					alignItems: 'center',
 				}}>
-				<h1 className={styles['form__title']}>Мои данные</h1>
+				<h1 className={styles.formTitle}>Мои данные</h1>
+
 				<form className={styles.form}>
-					<div className={styles['form__row']}>
+					<div className={styles.formRow}>
 						<FormInput name='name' id='name' placeholder='Введите ваше имя' />
 						<FormInput
 							name='about'
@@ -26,7 +25,8 @@ export const ProfilePage = WithProtection(() => {
 							placeholder='Описание профессии'
 						/>
 					</div>
-					<div className={styles['form__row']}>
+
+					<div className={styles.formRow}>
 						<FormInput
 							name='avatar'
 							id='avatar'
@@ -40,15 +40,14 @@ export const ProfilePage = WithProtection(() => {
 							placeholder='email'
 						/>
 					</div>
+
 					<SubmitButton />
 				</form>
-				<h2 className={styles['form__title']}>Изменить пароль</h2>
+
+				<h2 className={styles.formTitle}>Изменить пароль</h2>
+
 				<form className={styles.form}>
-					<div
-						className={classNames(
-							styles['form__row'],
-							styles['form__row_min']
-						)}>
+					<div className={classNames(styles.formRow, styles.formRowMin)}>
 						<FormInput
 							name='password'
 							id='password'
@@ -56,6 +55,7 @@ export const ProfilePage = WithProtection(() => {
 							placeholder='Пароль'
 						/>
 					</div>
+
 					<SubmitButton />
 				</form>
 			</Box>

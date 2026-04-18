@@ -1,4 +1,4 @@
-import { useSort } from '../hooks/useSort';
+import { useSort } from '../lib';
 import {
 	FormControl,
 	MenuItem,

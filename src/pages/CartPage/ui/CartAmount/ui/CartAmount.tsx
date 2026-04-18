@@ -10,7 +10,7 @@ export const CartAmount = ({ products }: CartAmountProps) => {
 	const { totalPrice, totalDiscount, finalPrice } = useMemo(() => {
 		const totalPrice = products.reduce((acc, p) => acc + p.price * p.count, 0);
 		const totalDiscount = products.reduce(
-			(acc, p) => acc + p.discount * p.count,
+			(acc, product) => acc + product.discount * product.count,
 			0
 		);
 

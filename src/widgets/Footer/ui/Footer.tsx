@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import styles from './Footer.module.css';
-import { Logo } from '../../../shared/ui/Logo';
+import { Logo } from '../../../shared/ui';
 import { SocialLinks } from './SocialLinks';
 import { FooterNavigation } from './FooterNavigation';
 import { CATALOG_LINKS, INFO_LINKS } from '../model';
@@ -14,28 +14,25 @@ export const Footer = () => {
 						<Logo />
 						<p className={styles.copyright}>© «Интернет-магазин DogFood.ru»</p>
 					</div>
+
 					<div className={styles.column}>
 						<FooterNavigation links={CATALOG_LINKS} />
 					</div>
+
 					<div className={styles.column}>
 						<FooterNavigation links={INFO_LINKS} />
 					</div>
+
 					<div className={styles.column}>
 						<div className={styles.contacts}>
 							<p className={styles.title}>Мы на связи</p>
 							<a
-								className={classNames(
-									styles['contacts__tel'],
-									styles['contacts__link']
-								)}
+								className={classNames(styles.contactsTel, styles.contactsLink)}
 								href='tel:89177172179'>
 								8 (999) 00-00-00
 							</a>
 							<a
-								className={classNames(
-									styles['contacts__mail'],
-									styles['contacts__link']
-								)}
+								className={classNames(styles.contactsMail, styles.contactsLink)}
 								href='mailto:hordog.ru@gmail.com'>
 								dogfood.ru@gmail.com
 							</a>
