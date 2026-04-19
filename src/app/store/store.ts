@@ -1,17 +1,21 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { authApi, userSlice } from '../../entities/user';
+import { authApi, userSlice, userApi } from '../../entities/user';
 import { cartSlice } from '../../entities/cart';
-import { productsSlice } from '../../entities/product';
-import { productsApi } from '../../entities/products';
+import { productsApi, productsSlice } from '../../entities/products';
 import { env } from '../../shared/config';
 import { Api } from '../../shared/api';
+import { currentProductSlice } from '../../entities/product';
+import { reviewApi } from '../../entities/review';
 
 export const rootReducer = combineReducers({
 	[userSlice.name]: userSlice.reducer,
 	[cartSlice.name]: cartSlice.reducer,
 	[productsSlice.name]: productsSlice.reducer,
+	[currentProductSlice.name]: currentProductSlice.reducer,
 	[authApi.reducerPath]: authApi.reducer,
 	[productsApi.reducerPath]: productsApi.reducer,
+	[userApi.reducerPath]: userApi.reducer,
+	[reviewApi.reducerPath]: reviewApi.reducer,
 });
 
 export const store = configureStore({
@@ -22,5 +26,5 @@ export const store = configureStore({
 			thunk: {
 				extraArgument: Api,
 			},
-		}).concat([authApi.middleware, productsApi.middleware]),
+		}).concat([authApi.middleware, productsApi.middleware, userApi.middleware, reviewApi.middleware]),
 });

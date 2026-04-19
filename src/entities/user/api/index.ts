@@ -1,4 +1,9 @@
-export { userApi, type UserUpdateDto } from './userApi';
+export {
+	userApi,
+	type UserUpdateDto,
+	useGetUserQuery,
+	useUpdateUserMutation,
+} from './userApi';
 export {
 	type TFormValues,
 	authApi,

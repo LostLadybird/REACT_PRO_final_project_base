@@ -1,12 +1,11 @@
-export { useProductLike } from './lib';
+export { useProductLike, useCurrentProduct } from './lib';
 export {
 	productApi,
 	type ProductLikeResponse,
 	type ProductListResponse,
 } from './api';
 export {
-	type ProductsState,
-	productsActions,
-	productsSelectors,
-	productsSlice,
+	currentProductActions,
+	currentProductSelectors,
+	currentProductSlice,
 } from './model';

@@ -1,18 +1,23 @@
-import { Api, API_CONFIG } from '../../../shared/api';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { customBaseQuery } from '../../../shared/api';
 
-class ReviewApi extends Api {
-	async add(productId: string, data: Pick<Review, 'text' | 'rating'>) {
-		return this.request<Review>(`/reviews/leave/${productId}`, {
-			method: 'POST',
-			body: JSON.stringify(data),
-		});
-	}
-}
-
-export const reviewApi = new ReviewApi({
-	baseUrl: API_CONFIG.baseUrl,
-	headers: {
-		'content-type': 'application/json',
-		Authorization: `Bearer ${API_CONFIG.token}`,
-	},
+export const reviewApi = createApi({
+	reducerPath: 'reviewApi',
+	baseQuery: customBaseQuery,
+	tagTypes: ['Review'],
+	endpoints: (builder) => ({
+		addReview: builder.mutation<
+			Review,
+			{ productId: string; data: Pick<Review, 'text' | 'rating'> }
+		>({
+			query: ({ productId, data }) => ({
+				url: `/reviews/leave/${productId}`,
+				method: 'POST',
+				body: data,
+			}),
+			invalidatesTags: ['Review'],
+		}),
+	}),
 });
+
+export const { useAddReviewMutation } = reviewApi;

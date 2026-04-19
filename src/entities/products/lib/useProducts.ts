@@ -1,9 +1,8 @@
 import { useLocation } from 'react-router-dom';
 import { useAppSelector } from '../../../shared/store';
 import { isLiked } from '../../../shared/utils';
-import { productsSelectors } from '../../product/model';
 import { userSelectors } from '../../user';
-import { useGetProductsQuery } from '../api';
+import { productsSelectors, useGetProductsQuery } from '../api';
 
 export const useProducts = () => {
 	const { pathname } = useLocation();

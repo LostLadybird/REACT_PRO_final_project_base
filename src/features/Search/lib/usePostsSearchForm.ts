@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useDebounce } from '../../../shared/hooks';
-import { productsActions } from '../../../entities/product';
+import { productsActions } from '../../../entities/products';
 import { useAppDispatch } from '../../../shared/store';
 
 const QUERY_SEARCH_PHRASE = 'q';

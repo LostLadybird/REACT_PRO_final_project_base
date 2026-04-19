@@ -1,6 +1,5 @@
 import { RefObject, useCallback, useLayoutEffect } from 'react';
-import { productsSelectors, productsActions } from '../../../entities/product';
-import { useProducts } from '../../../entities/products';
+import { productsActions, productsSelectors, useProducts } from '../../../entities/products';
 import { useAppDispatch, useAppSelector } from '../../../shared/store';
 
 interface UseLoadMoreParams {

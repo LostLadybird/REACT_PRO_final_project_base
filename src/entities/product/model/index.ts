@@ -1,6 +1,5 @@
 export {
-	type ProductsState,
-	productsActions,
-	productsSelectors,
-	productsSlice,
+	currentProductActions,
+	currentProductSelectors,
+	currentProductSlice,
 } from './productSlice';

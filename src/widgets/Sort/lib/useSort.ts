@@ -1,4 +1,4 @@
-import { productsSelectors, productsActions } from '../../../entities/product';
+import { productsSelectors, productsActions } from '../../../entities/products';
 import { useAppDispatch, useAppSelector } from '../../../shared/store';
 
 export const useSort = () => {

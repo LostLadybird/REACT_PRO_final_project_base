@@ -1,45 +1,94 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-export type ProductsState = {
-	sort: Sort;
-	page: number;
-	perPage: number;
-	searchText: string;
+interface CurrentProductState {
+	product: Product | null;
+	isLoading: boolean;
+	error: string | null;
+}
+
+const initialState: CurrentProductState = {
+	product: null,
+	isLoading: false,
+	error: null,
 };
 
-const initialState: ProductsState = {
-	searchText: '',
-	sort: 'newest',
-	page: 1,
-	perPage: 6,
-};
-
-export const productsSlice = createSlice({
-	name: 'products',
-	initialState: initialState,
+export const currentProductSlice = createSlice({
+	name: 'currentProduct',
+	initialState,
 	reducers: {
-		setSort: (state, action: PayloadAction<Sort>) => ({
-			...state,
-			sort: action.payload,
-		}),
-		setSearchText: (state, action: PayloadAction<string>) => ({
-			...state,
-			searchText: action.payload,
-		}),
-		setPage: (state, action: PayloadAction<number>) => ({
-			...state,
-			page: action.payload,
-		}),
+		setProduct(state, action: PayloadAction<Product>) {
+			state.product = action.payload;
+			state.isLoading = false;
+			state.error = null;
+		},
+		setLoading(state, action: PayloadAction<boolean>) {
+			state.isLoading = action.payload;
+		},
+		setError(state, action: PayloadAction<string | null>) {
+			state.error = action.payload;
+			state.isLoading = false;
+		},
+		addOptimisticReview: (state, action: PayloadAction<Review>) => {
+			if (state.product) {
+				state.product.reviews.unshift(action.payload);
+			}
+		},
+		removeOptimisticReview: (state, action: PayloadAction<string>) => {
+			if (state.product) {
+				state.product.reviews = state.product.reviews.filter(
+					(review) => review.id !== action.payload
+				);
+			}
+		},
+		addRealReview: (state, action: PayloadAction<Review>) => {
+			if (state.product) {
+				state.product.reviews = state.product.reviews.filter(
+					(r) => !r.id.startsWith('temp-')
+				);
+				state.product.reviews.unshift(action.payload);
+			}
+		},
+		clearProduct(state) {
+			state.product = null;
+			state.isLoading = false;
+			state.error = null;
+		},
+		addReview: (state, action: PayloadAction<Review>) => {
+			if (state.product) {
+				state.product.reviews = [action.payload, ...state.product.reviews];
+			}
+		},
+		replaceReview: (
+			state,
+			action: PayloadAction<{ tempId: string; review: Review }>
+		) => {
+			if (state.product) {
+				const index = state.product.reviews.findIndex(
+					(r) => r.id === action.payload.tempId
+				);
+				if (index !== -1) {
+					state.product.reviews[index] = action.payload.review;
+				}
+			}
+		},
+		removeReview: (state, action: PayloadAction<string>) => {
+			if (state.product) {
+				state.product.reviews = state.product.reviews.filter(
+					(r) => r.id !== action.payload
+				);
+			}
+		},
 	},
-
 	selectors: {
-		getSort: (state: ProductsState) => state.sort,
-		getSearchText: (state: ProductsState) => state.searchText,
-		getPage: (state: ProductsState) => state.page,
-		getPerPage: (state: ProductsState) => state.perPage,
-		getProductsState: (state: ProductsState) => state,
+		getCurrentProduct: (state) => state.product,
+		getCurrentProductLoading: (state) => state.isLoading,
+		getCurrentProductError: (state) => state.error,
+		isProductLiked: (state, userId?: string) => {
+			if (!state.product || !userId) return false;
+			return state.product.likes.some((l) => l.userId === userId);
+		},
 	},
 });
 
-export const productsActions = { ...productsSlice.actions };
-export const productsSelectors = productsSlice.selectors;
+export const currentProductActions = currentProductSlice.actions;
+export const currentProductSelectors = currentProductSlice.selectors;

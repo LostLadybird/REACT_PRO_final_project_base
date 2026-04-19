@@ -1,43 +1,38 @@
-import { useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import classNames from 'classnames';
 import styles from './ProductPage.module.css';
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import { ButtonBack, LikeButton, Rating } from '../../../shared/ui';
 import { ReviewList } from '../../../widgets/ReviewList';
-import { useProductLike } from '../../../entities/product';
+import { useCurrentProduct, useProductLike } from '../../../entities/product';
 import { CartCounter, cartSelectors } from '../../../entities/cart';
 import { ProductCartCounter } from '../../../features/ProductCartCounter';
-import { useGetProductQuery } from '../../../entities/products';
 import { WithProtection } from '../../../features/WithProtection';
 import { useAppSelector } from '../../../shared/store';
 
 export const ProductPage = WithProtection(() => {
-	const location = useLocation();
-	const { pathname } = location;
-	const productId = useMemo(() => pathname.split('/').at(-1) || '', [pathname]);
-
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-	const { data: product } = useGetProductQuery({ id: productId });
+	const { productId } = useParams<{ productId: string }>();
+	const { product, isLoading, error } = useCurrentProduct(productId!);
 	const {
 		isLiked,
 		toggleLike,
 		isLoading: isLikeLoading,
 	} = useProductLike(product!);
 
-	if (!product) {
-		return null;
-	}
+	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
 
-	const { id, name, images, description, price, discount } = product;
-	const isProductInCart = !!cartProducts.find((p) => p.id === id);
-	const finalPrice = price - discount;
+	const isProductInCart = !!cartProducts.find((p) => p.id === product?.id);
+	const finalPrice = product ? product.price - product.discount : 0;
+
+	if (isLoading) return <div>Загрузка...</div>;
+	if (error) return <div>Ошибка: {error}</div>;
+	if (!product) return <div>Товар не найден</div>;
 
 	return (
 		<div className={styles.wrapper}>
 			<ButtonBack />
-			<h1 className={styles.title}>{name}</h1>
+			<h1 className={styles.title}>{product.name}</h1>
 			<p className='articul'>
 				Артикул: <b>2388907</b>
 			</p>
@@ -45,26 +40,26 @@ export const ProductPage = WithProtection(() => {
 
 			<div className={styles.product}>
 				<div className={styles.imgWrapper}>
-					<img src={images} alt={description} />
+					<img src={product.images} alt={product.description} />
 				</div>
 
 				<div className={styles.desc}>
 					<div className={classNames(styles.priceBig, styles.priceWrap)}>
-						{discount > 0 && (
+						{product.discount > 0 && (
 							<span className={styles.priceOld}>
-								{price.toLocaleString()} ₽
+								{product.price.toLocaleString()} ₽
 							</span>
 						)}
 						<span
 							className={classNames(styles.price, {
-								[styles.priceDiscount]: discount > 0,
+								[styles.priceDiscount]: product.discount > 0,
 							})}>
 							{finalPrice.toLocaleString()} ₽
 						</span>
 					</div>
 
 					{isProductInCart ? (
-						<CartCounter productId={id} />
+						<CartCounter productId={product.id} />
 					) : (
 						<ProductCartCounter product={product} />
 					)}
@@ -112,7 +107,7 @@ export const ProductPage = WithProtection(() => {
 
 			<div className={styles.box}>
 				<h2 className={styles.productTitle}>Описание</h2>
-				<p className={styles.subtitle}>{description}</p>
+				<p className={styles.subtitle}>{product.description}</p>
 
 				<h2 className={styles.productTitle}>Характеристики</h2>
 				<div className={styles.grid}>
@@ -140,7 +135,7 @@ export const ProductPage = WithProtection(() => {
 				</div>
 			</div>
 
-			<ReviewList product={product} />
+			<ReviewList />
 		</div>
 	);
 });

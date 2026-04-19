@@ -1,26 +1,28 @@
-import { Api, API_CONFIG } from '../../../shared/api';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { customBaseQuery } from '../../../shared/api';
 
 export type UserUpdateDto = Partial<
 	Omit<User, 'favoritesPost' | 'id'> & { password: string }
 >;
 
-class UserApi extends Api {
-	async getMe() {
-		return this.request<User>('/users/me');
-	}
-
-	async update(data: UserUpdateDto) {
-		return this.request<User>('/users/me', {
-			method: 'PATCH',
-			body: JSON.stringify(data),
-		});
-	}
-}
-
-export const userApi = new UserApi({
-	baseUrl: API_CONFIG.baseUrl,
-	headers: {
-		'content-type': 'application/json',
-		Authorization: `Bearer ${API_CONFIG.token}`,
-	},
+export const userApi = createApi({
+	reducerPath: 'userApi',
+	baseQuery: customBaseQuery,
+	tagTypes: ['User'],
+	endpoints: (builder) => ({
+		getUser: builder.query<User, void>({
+			query: () => ({ url: '/users/me' }),
+			providesTags: ['User'],
+		}),
+		updateUser: builder.mutation<User, UserUpdateDto>({
+			query: (data) => ({
+				url: '/users/me',
+				method: 'PATCH',
+				body: JSON.stringify(data),
+			}),
+			invalidatesTags: ['User'],
+		}),
+	}),
 });
+
+export const { useGetUserQuery, useUpdateUserMutation } = userApi;
