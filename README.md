@@ -29,8 +29,7 @@
 ЗАДАНИЕ 3 - React.Portal (Пример в компоненте features/ProductCard)
 
 ЗАДАНИЕ 4 - useRef
-Используется в компонентах ProductCard и ModalPortal - автофокус.
-В компоненте Search - хранение таймера дебаунса
+Используется в компонентах ProductCard и ModalPortal
 
 ЗАДАНИЕ 5 - Собственные сборки (esbuild/swc)
 
