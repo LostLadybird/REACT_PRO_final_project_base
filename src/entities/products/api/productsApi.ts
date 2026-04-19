@@ -33,6 +33,18 @@ interface ProductRequest {
 	sort: Sort;
 	searchText: string;
 }
+interface ProductArg {
+	name: string,
+	description: string,
+	price: number,
+	images: string,
+	discount: number,
+	stock: number,
+	wight: string,
+	tags: [],
+	isPublished: boolean,
+	categoryId: number
+}
 
 export const productsApi = createApi({
 	reducerPath: 'productsApi',
@@ -59,7 +71,7 @@ export const productsApi = createApi({
 			],
 		}),
 
-		createProduct: builder.mutation<Product, Product>({
+		createProduct: builder.mutation<Product, ProductArg>({
 			query: (product) => ({
 				url: '/products',
 				method: 'POST',
@@ -109,4 +121,5 @@ export const {
 	useGetProductsQuery,
 	useSetLikeProductMutation,
 	useDeleteLikeProductMutation,
+	useCreateProductMutation,
 } = productsApi;

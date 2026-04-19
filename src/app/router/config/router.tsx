@@ -8,18 +8,8 @@ import { ProfilePage } from '../../../pages/ProfilePage';
 import { SignInPage } from '../../../pages/SignInPage';
 import { SignUpPage } from '../../../pages/SignUpPage';
 import { App } from '../../App';
-import { AppRoutes } from '../types';
-
-export const RoutePath: Record<AppRoutes, `/${string}` | '*'> = {
-	[AppRoutes.HOME]: '/',
-	[AppRoutes.FAVORITES]: '/favorites',
-	[AppRoutes.PRODUCTS]: '/products/:productId',
-	[AppRoutes.PROFILE]: '/profile',
-	[AppRoutes.CART]: '/cart',
-	[AppRoutes.SIGNUP]: '/signup',
-	[AppRoutes.SIGNIN]: '/signin',
-	[AppRoutes.NOT_FOUND]: '*',
-};
+import { RoutePath } from '../types';
+import { CreateProductForm } from '../../../widgets/CreateProductForm';
 
 export const router = createBrowserRouter([
 	{
@@ -54,7 +44,10 @@ export const router = createBrowserRouter([
 				path: RoutePath.signin,
 				element: <SignInPage />,
 			},
-
+			{
+				path: RoutePath.create_product,
+				element: <CreateProductForm />,
+			},
 			// last route
 			{
 				path: RoutePath.not_found,

@@ -6,6 +6,7 @@ export enum AppRoutes {
 	CART = 'cart',
 	SIGNUP = 'signup',
 	SIGNIN = 'signin',
+	CREATE_PRODUCT = 'create_product',
 	NOT_FOUND = 'not_found',
 }
 
@@ -17,5 +18,6 @@ export const RoutePath: Record<AppRoutes, `/${string}` | '*'> = {
 	[AppRoutes.CART]: '/cart',
 	[AppRoutes.SIGNUP]: '/signup',
 	[AppRoutes.SIGNIN]: '/signin',
+	[AppRoutes.CREATE_PRODUCT]: '/create-product',
 	[AppRoutes.NOT_FOUND]: '*',
 };
