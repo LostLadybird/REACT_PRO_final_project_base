@@ -1,7 +1,7 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { WithQuery } from '../../../shared/store/HOCs/WithQuery';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
+import { useProducts } from '../../../entities/products';
+import { WithProtection } from '../../../features/WithProtection';
+import { WithQuery } from '../../../shared/HOCs/WithQuery';
+import { ButtonBack } from '../../../shared/ui';
 import { CardList } from '../../../widgets/CardList';
 
 const CardListWithQuery = WithQuery(CardList);

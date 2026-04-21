@@ -1,0 +1,29 @@
+.wrap {
+	position: relative;
+	max-width: 200px;
+	padding-top: 1.2em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.price {
+	display: block;
+	font-weight: 800;
+	font-size: 1.75em;
+	line-height: 1.14;
+}
+
+.oldPrice {
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: #7b8e98;
+	font-weight: 600;
+	font-size: 0.87em;
+	line-height: 1.42;
+	text-decoration: line-through;
+}
+
+.discountPrice {
+	color: #f44336;
+}

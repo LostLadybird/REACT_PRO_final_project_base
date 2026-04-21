@@ -1,10 +1,9 @@
-import classNames from 'classnames';
-import s from './Spinner.module.css';
+import styles from './Spinner.module.css';
 
 export const Spinner = () => {
 	return (
-		<div className={classNames(s['wrapper'])}>
-			<div className={classNames(s['loader'])}>
+		<div className={styles.wrapper}>
+			<div className={styles.loader}>
 				<div></div>
 				<div></div>
 				<div></div>

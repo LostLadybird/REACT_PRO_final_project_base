@@ -1,52 +1,32 @@
-import s from './LikeButton.module.css';
-import { ReactComponent as LikeSvg } from './../../../assets/icons/like.svg';
 import classNames from 'classnames';
-import { useAppSelector } from '../../../store/utils';
-import { userSelectors } from '../../../store/slices/user';
-import {
-	useSetLikeProductMutation,
-	useDeleteLikeProductMutation,
-	IErrorResponse,
-} from '../../../store/api/productsApi';
-import { toast } from 'react-toastify';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import styles from './LikeButton.module.css';
 
-type TLikeButtonProps = {
-	product: Product;
-};
-export const LikeButton = ({ product }: TLikeButtonProps) => {
-	const accessToken = useAppSelector(userSelectors.getAccessToken);
-	const user = useAppSelector(userSelectors.getUser);
+interface ILikeButtonProps {
+	isLiked: boolean;
+	isLoading?: boolean;
+	onClick: () => void;
+}
 
-	const [setLike] = useSetLikeProductMutation();
-	const [deleteLike] = useDeleteLikeProductMutation();
-
-	const isLike = product?.likes.some((l) => l.userId === user?.id);
-
-	const toggleLike = async () => {
-		if (!accessToken) {
-			toast.warning('Вы не авторизованы');
-			return;
-		}
-		let response;
-		if (isLike) {
-			response = await deleteLike({ id: `${product.id}` });
-		} else {
-			response = await setLike({ id: `${product.id}` });
-		}
-
-		if (response.error) {
-			const error = response.error as IErrorResponse;
-			toast.error(error.data.message);
-		}
-	};
-
+export const LikeButton = ({
+	isLiked,
+	isLoading = false,
+	onClick,
+}: ILikeButtonProps) => {
 	return (
 		<button
-			className={classNames(s['card__favorite'], {
-				[s['card__favorite_is-active']]: isLike,
+			className={classNames(styles.favorite, {
+				[styles.favoriteActive]: isLiked,
 			})}
-			onClick={toggleLike}>
-			<LikeSvg />
+			onClick={onClick}
+			disabled={isLoading}
+			aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}>
+			{isLiked ? (
+				<FavoriteIcon sx={{ fontSize: 24, color: '#f44336' }} />
+			) : (
+				<FavoriteBorderIcon sx={{ fontSize: 24 }} />
+			)}
 		</button>
 	);
 };

@@ -1,29 +1,37 @@
-import classNames from 'classnames';
-import s from './ReviewList.module.css';
-import { Rating } from '../../../shared/ui/Rating';
-import { ReviewForm } from './ReviewForm/ReviewForm';
+import styles from './ReviewList.module.css';
+import { Rating } from '../../../shared/ui';
+import { ReviewForm } from './ReviewForm';
+import { currentProductSelectors } from '../../../entities/product';
+import { useAppSelector } from '../../../shared/store';
+import { useMemo } from 'react';
 
-type ReviewListProps = {
-	product: Product;
-};
-export const ReviewList = ({ product }: ReviewListProps) => {
+export const ReviewList = () => {
+	const product = useAppSelector(currentProductSelectors.getCurrentProduct);
+
+	const reviews = useMemo(() => product?.reviews || [], [product?.reviews]);
+
+	if (!product) return null;
+
 	return (
-		<div className={classNames(s['product__reviews'])}>
-			{product.reviews.map((review) => (
-				<div className={s['review']} key={review.id}>
-					<div className={s['review__header']}>
-						<div className={s['review__name']}>{review.user.name}</div>
-						<div className={s['review__date']}>
-							{new Date(review.createdAt).toLocaleDateString('ru-RU')}
+		<div className={styles.reviews}>
+			{reviews.map((review) => {
+				return (
+					<div key={review.id} className={styles.review}>
+						<div className={styles.header}>
+							<div className={styles.name}>{review.user.name}</div>
+							<div className={styles.date}>
+								{new Date(review.createdAt).toLocaleDateString('ru-RU')}
+							</div>
 						</div>
+						<Rating rating={review.rating} />
+						<p className={styles.text}>{review.text}</p>
 					</div>
-					<Rating rating={review.rating} />
-					<p className={s['review__text']}>{review.text}</p>
-				</div>
-			))}
+				);
+			})}
 
-			<h2>Отзыв о товаре {product.name}</h2>
-			<ReviewForm />
+			<h2 className={styles.title}>Отзыв о товаре {product.name}</h2>
+
+			<ReviewForm productId={product.id} />
 		</div>
 	);
 };

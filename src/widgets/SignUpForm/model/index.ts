@@ -1,0 +1,1 @@
+export { signUpFormSchema } from './validator';

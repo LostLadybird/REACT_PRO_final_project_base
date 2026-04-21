@@ -1,23 +1,20 @@
-.card__favorite {
+.favorite {
 	display: flex;
-	padding: 0;
+	align-items: center;
+	justify-content: center;
+	padding: 8px;
 	background: none;
 	border: none;
+	border-radius: 50%;
 	cursor: pointer;
+	transition: background-color 0.2s;
 }
 
-.card__favorite svg {
-	fill: #ffffff;
+.favorite:hover {
+	background-color: rgba(0, 0, 0, 0.04);
 }
 
-.card__favorite svg path:first-child {
-	fill: #7b8e98;
-}
-
-.card__favorite_is-active svg {
-	fill: #f44336;
-}
-
-.card__favorite_is-active svg path:first-child {
-	fill: #f44336;
+.favorite:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }

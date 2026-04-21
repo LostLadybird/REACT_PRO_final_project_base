@@ -1,0 +1,19 @@
+.socials {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.socialsLink {
+	display: flex;
+	opacity: 0.4;
+	transition: opacity 0.3s;
+}
+
+.socialsLink:hover {
+	opacity: 1;
+}
